@@ -9,8 +9,17 @@ The capability type `parameter`: a value that a node takes from whoever uses it.
 
 ## Use it
 
-The type is built into charly, so a repository's `charly.yml` names it directly. A box offers a choice, and the box
-that starts from it chooses:
+A repository that names the type declares this plugin in its `charly.yml`, unless its charly has the type built in:
+
+```yaml
+plugin:
+  parameter: '@github.com/opencharly/plugin-parameter:<release>'
+```
+
+`<release>` is one of the [tags of this repository](https://github.com/opencharly/plugin-parameter/tags). Without the
+declaration, `charly box validate` answers that no plugin serves the type.
+
+A box then offers a choice, and the box that starts from it chooses:
 
 ```yaml
 runtime:
