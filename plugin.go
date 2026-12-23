@@ -9,8 +9,8 @@ import (
 	pb "github.com/opencharly/spec/proto"
 )
 
-// NewServer is the plugin's method-table server. A parameter is chosen before anything is realized: at build
-// for a candy's, and at the start of the run for a pipeline's (DESIGN §8.3). So a binding carries no value.
+// NewServer is the plugin's method-table server. A parameter has its value before anything is realized, so a
+// binding carries the name alone.
 func NewServer() pb.CharlyServer {
 	return sdk.NewTypeServer("github.com/opencharly/plugin-parameter", "parameter", nil)
 }
